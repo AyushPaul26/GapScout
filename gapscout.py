@@ -83,10 +83,18 @@ def main():
     path = args.pop("file")
     as_json = args.pop("json")
     try:
-        report = analyze(load(path), **args)
+        rows = load(path)
+        report = analyze(rows, **args)
+        largest_gap = None
+        if not report and not as_json:
+            gaps = analyze(rows, **(args | {"minimum": 1}))
+            largest_gap = max((gap["minutes"] for gap in gaps), default=0)
     except (OSError, ValueError, csv.Error, OverflowError) as error:
         parser.error(str(error))
-    print(json.dumps(report, indent=2) if as_json else render(report))
+    output = json.dumps(report, indent=2) if as_json else render(report)
+    if largest_gap is not None:
+        output += f" Longest available gap: {largest_gap} min."
+    print(output)
 
 
 if __name__ == "__main__":

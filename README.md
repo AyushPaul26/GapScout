@@ -14,6 +14,8 @@ python gapscout.py --help
 
 Monday has one qualifying window from 11:00 to 12:30. Alex and Sam overlap in the morning, so their blocks merge.
 
+If no window reaches the requested minimum, text output reports the longest available gap within the selected hours (zero if the week is fully blocked). JSON output remains an empty list.
+
 ## Bring your own data
 
 Copy the header exactly and replace the example rows. Use UTF-8 CSV.
